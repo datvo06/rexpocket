@@ -48,7 +48,7 @@ jobs:
           key: ghostty-cache-${{ runner.os }}-${{ hashFiles('native/ghostty/source.json') }}
 
       - name: Run unit tests, lint and build debug and dev APKs
-        run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDev --stacktrace
+        run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDev --continue --stacktrace
 
       - name: Verify 16 KB ELF LOAD segment alignment
         run: tools/check-16kb.sh app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/dev/app-dev.apk app/libs/tailnet.aar
